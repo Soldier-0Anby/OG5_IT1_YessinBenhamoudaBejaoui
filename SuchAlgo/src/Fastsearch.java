@@ -16,48 +16,51 @@ public class Fastsearch {
 
 	public static void main(String[] args) {
 		long x;
-		final int ANZAHL = 200000000; // 20.000.000
+		final int ANZAHL = 20000000; // 20.000.000
 
 		long[] a = getSortedList(ANZAHL); //erstellt eine sortierte liste
-		long gesuchteZahl = a[ANZAHL-1];
-		long time = System.currentTimeMillis();
+		long gesuchteZahl = a[0];
+		long time = System.currentTimeMillis(); //nimmt die aktuelle system zeit
 	   
 		System.out.println(gesuchteZahl);
-		System.out.println(fastsearch (0, ANZAHL -1, gesuchteZahl, a));
-		System.out.println(System.currentTimeMillis() - time + "ms");
+		System.out.println(fastsearch (0, ANZAHL -1, gesuchteZahl, a)); //Aufruf des Algorithmus
+		System.out.println(System.currentTimeMillis() - time + "ms");//Berechent die differenz des vergangenen zeit und gibt sie aus 
  
 		
 	}
-	public static long fastsearch(int von, int bis, long x, long[] a ) {
+	public static long fastsearch(int von, int bis, long x, long[] a ) { //Methode des Algorithmus
 
 		if (von < bis) {
-			int luka = (von + bis) / 2;
-			int miku = (int)(von + (bis - von) * (x - a[von]) / (a[bis] - a[von]));
-			if (luka > miku) {
+			//luka = binär suche 
+			//miku = interpolations suche 
+			int luka = (von + bis) / 2; //binär suche teilt die liste in 2
+			int miku = (int)(von + (bis - von) * (x - a[von]) / (a[bis] - a[von]));//interpolations suche errechnet anhand einer formel wo der gesuchte wert sein könte
+			if (luka > miku) { //wenn das ergebnis der binär suche größer als das ergebnis der interpolations suche ist tauscht er die ergebnisse 
+				int gumi = luka;//temporäre hilfs variable zum tauschen der werte 
 				luka = miku;
-				miku = luka;
+				miku = gumi;
 
 			}
 			if (x == a[luka]) {
-				return luka;
-			} else if (x == a[miku]) {
+				return luka; //gibt das ergebnis der binär suche aus wenn es übereinstimmt
+			} else if (x == a[miku]) { //gibt das ergebnis der interpolations suche aus wenn es übereinstimmt
 				return miku;
 			}
-			else if (x < a[luka]) {
+			else if (x < a[luka]) { //wenn der gesuchte wert ist links von luka der suchbereich wird eingeschränkt auf die linke seite
 				return fastsearch(von, luka-1, x, a);
 			}
-			else if (x < a[miku]) {
+			else if (x < a[miku]) {//wenn der gesuchte wert liegt zwischen miku und luka der suchbereich wird eingeschränkt 
 				return fastsearch(luka+1, miku-1, x, a);
 			}
 			else {
-				return fastsearch(miku+1, bis, x, a);
+				return fastsearch(miku+1, bis, x, a);//ist keiner der werte eingetroffen wiederholt sich der algorithmus sich mit anderen werten
 			}
 			
 			
 
 		}
 		
-		return -1;
+		return -1;//ausgabe wenn der gesuchte wert nicht in der liste ist
 	}
 
 	

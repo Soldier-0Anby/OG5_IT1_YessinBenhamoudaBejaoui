@@ -19,15 +19,15 @@ public class Listgen {
 		final int ANZAHL = 20000000; //20.000.000
 		
 		long[] a = getSortedList(ANZAHL);
-		long gesuchteZahl = a[ANZAHL-1];
+		long gesuchteZahl = 11111112;
 		
-		long time = System.currentTimeMillis();
+		long time = System.currentTimeMillis();//nimmt startzeit 
 		
-		for(int i = 0; i < a.length; i++)
-			if(a[i] == gesuchteZahl)
+		for(int i = 0; i < a.length; i++)//if-statement sagt aus das er bei index 0 anfängt und solange geht wie groß das array geht 
+			if(a[i] == gesuchteZahl)//gleicht array wert mit dem gesuchten wert ab 
 				System.out.println(i);
-		
-		System.out.println(System.currentTimeMillis() - time + "ms");
+			
+		System.out.println(System.currentTimeMillis() - time + "ms");//berechnet differenz zwischen anfangszeit und endzeit und gibt diese aus 
 		
 		//for(long x: a)
 		//	System.out.println(x);		
